@@ -1,6 +1,6 @@
 +++
 title = 'Erklärung zur Barrierefreiheit'
-date = 2025-10-14T00:00:00-00:00
+date = 2026-12-11T00:00:00-00:00
 draft = false
 description = """
 Erklärung zur Barrierefreiheit der Feuerwehr Kronshagen gemäß den gesetzlichen Anforderungen des Landes \
@@ -14,7 +14,7 @@ Die Feuerwehr Kronshagen ist bemüht, ihre Websites im Einklang mit § 11 Absatz
 Landesbehindertengleichstellungsgesetz (LBGG) sowie den Anforderungen der Barrierefreiheit gemäß
 § 13 Absatz 3 LBGG barrierefrei zugänglich zu machen.
 
-Diese Erklärung zur Barrierefreiheit gilt für die Homepage der Feurwehr Kronshagen
+Diese Erklärung zur Barrierefreiheit gilt für die Homepage der Feuerwehr Kronshagen
 ([https://feuerwehr-kronshagen.de](https://feuerwehr-kronshagen.de)).
 
 ## Stand der Vereinbarkeit mit den Anforderungen
@@ -35,7 +35,6 @@ Ein höchstmögliches Maß an Barrierefreiheit wird dabei angestrebt.
 Folgende Inhalte sind aufgrund der Absicht, ein höheres Maß an digitaler Barrierefreiheit als gesetzlich gefordert
 umzusetzen, realisiert:
 
-- Die visuelle Präsentation von Text hat ein Kontrastverhältnis von mindestens 7:1
 - Der interaktive Bereich von Bedienelementen umfasst mindestens 24 x 24 CSS-Pixel
 
 ## Weitere Anmerkungen
@@ -45,10 +44,16 @@ Inhalte führen.
 
 ## Erstellung dieser Erklärung zur Barrierefreiheit
 
-Diese Erklärung wurde am 17.12.2025 erstellt.
+Diese Erklärung wurde am 17.12.2025 erstellt und zuletzt am 11.12.2026 überprüft.
 
 Die Aussagen bezüglich der Vereinbarkeit mit den Barrierefreiheitsanforderungen in dieser Erklärung beruhen auf einer
-Selbstbewertung.
+Selbstbewertung. Geprüft wurde nach WCAG 2.2, Konformitätsstufe AA:
+
+- automatisiert mit axe-core und pa11y bei jeder Änderung der Website, in den Browsern Chromium, Firefox und WebKit
+  sowie im hellen und dunklen Farbmodus
+- manuell durch Bedienung mit der Tastatur und mit einem Screenreader
+
+Die Erklärung wird mindestens einmal jährlich überprüft.
 
 ## Feedback und Kontaktangaben
 

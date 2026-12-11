@@ -2,7 +2,7 @@
 "enableSourceMap" (eq hugo.Environment "development")
 "outputStyle" (cond (eq hugo.Environment "development") "compressed" "expanded")
 "targetPath" "css/main.css"
-"transpiler" "libsass"
+"transpiler" "dartsass"
 }}
 {{- $styles := resources.Get "css/main.scss" | toCSS $opts }}
 {{- if eq hugo.Environment "development" }}

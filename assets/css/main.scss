@@ -46,6 +46,12 @@ header, main, footer {
 }
 
 
+/* Lange Wörter (z. B. „Datenschutzerklärung“) bei 320 px Breite umbrechen (WCAG 1.4.10 Reflow) */
+h1, h2, h3 {
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+
 h1 {
   font-size: 2rem;
   font-weight: 700;

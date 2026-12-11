@@ -39,6 +39,10 @@ for (const url of pages) {
       const extra = await new AxeBuilder({ page }).withTags(['best-practice', 'wcag2aaa']).analyze();
       for (const v of extra.violations) {
         testInfo.annotations.push({ type: 'hinweis', description: `${v.id}: ${v.help} (${v.nodes.length}x)` });
+        if (testInfo.project.name.startsWith('chromium')) {
+          console.log(`[hinweis][${testInfo.project.name}] ${url} ${v.id}: ${v.help}`);
+          for (const n of v.nodes) console.log(`    ${JSON.stringify(n.target)} ${n.failureSummary?.split('\n')[1] ?? ''}`);
+        }
       }
       await testInfo.attach('axe-hinweise.json', { body: JSON.stringify(extra.violations, null, 2), contentType: 'application/json' });
 
@@ -142,6 +146,7 @@ for (const url of pages) {
       const first = reached[0] ?? '';
       if (!/^a "(zum inhalt|inhalt|springe)/i.test(first)) {
         testInfo.annotations.push({ type: 'hinweis', description: `Kein Skip-Link als erstes Fokusziel (erstes: ${first})` });
+        console.log(`[hinweis][${testInfo.project.name}] ${url} kein Skip-Link (erstes Fokusziel: ${first})`);
       }
       expect(reached.length, 'alle fokussierbaren Elemente per Tab erreichbar').toBeGreaterThanOrEqual(focusable);
       expect(noFocusStyle, 'Elemente ohne sichtbaren Fokus').toEqual([]);

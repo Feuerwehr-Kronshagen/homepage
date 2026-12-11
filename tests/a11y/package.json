@@ -1,0 +1,17 @@
+{
+  "name": "homepage-a11y",
+  "private": true,
+  "description": "Automatisierte Barrierefreiheitsprüfung der gebauten Hugo-Seite (axe-core, pa11y, Playwright)",
+  "scripts": {
+    "serve": "http-server ../../public -p 4173 -s -c-1",
+    "test": "playwright test",
+    "pa11y": "pa11y-ci --config .pa11yci.json --sitemap http://localhost:4173/sitemap.xml"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.66.0",
+    "http-server": "14.1.1",
+    "pa11y-ci": "5.0.0",
+    "start-server-and-test": "3.0.13"
+  }
+}

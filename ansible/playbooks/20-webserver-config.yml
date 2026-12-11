@@ -18,6 +18,11 @@
         path: /var/www/features
         state: directory
         mode: "0755"
+    - name: Ensure nginx snippets directory exists
+      ansible.builtin.file:
+        path: /etc/nginx/snippets
+        state: directory
+        mode: "0755"
     - name: Remove default site from sites-enabled
       ansible.builtin.file:
         path: /etc/nginx/sites-enabled/default
@@ -84,6 +89,13 @@
         mode: "0755"
       notify:
         - Reload nginx
+    - name: Copy nginx security headers snippet
+      ansible.builtin.copy:
+        src: nginx/snippets/security-headers.conf
+        dest: /etc/nginx/snippets/security-headers.conf
+        mode: "0644"
+      notify:
+        - Reload nginx
     - name: Copy sites-enabled local config
       ansible.builtin.copy:
         src: nginx/sites-enabled/localhost.conf
@@ -123,6 +135,14 @@
         dest: /etc/nginx/nginx.conf
         mode: "0755"
       notify:
+        - Reload nginx
+    - name: Copy nginx security headers snippet
+      ansible.builtin.copy:
+        src: nginx/snippets/security-headers.conf
+        dest: /etc/nginx/snippets/security-headers.conf
+        mode: "0644"
+      notify:
+        - Check nginx config
         - Reload nginx
     - name: Template sites-enabled config
       ansible.builtin.template:
@@ -169,6 +189,14 @@
         mode: "0755"
       notify:
         - Reload nginx
+    - name: Copy nginx security headers snippet
+      ansible.builtin.copy:
+        src: nginx/snippets/security-headers.conf
+        dest: /etc/nginx/snippets/security-headers.conf
+        mode: "0644"
+      notify:
+        - Check nginx config
+        - Reload nginx
     - name: Template sites-enabled config
       ansible.builtin.template:
         src: nginx/sites-enabled/production-www.conf
@@ -213,6 +241,14 @@
         dest: /etc/nginx/nginx.conf
         mode: "0755"
       notify:
+        - Reload nginx
+    - name: Copy nginx security headers snippet
+      ansible.builtin.copy:
+        src: nginx/snippets/security-headers.conf
+        dest: /etc/nginx/snippets/security-headers.conf
+        mode: "0644"
+      notify:
+        - Check nginx config
         - Reload nginx
     - name: Template sites-enabled config
       ansible.builtin.template:

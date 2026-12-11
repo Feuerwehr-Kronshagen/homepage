@@ -71,6 +71,9 @@ ANSIBLE_COLLECTIONS_PATH=	~/.ansible/collections
 53-a11y-pa11y: 50-a11y-build
 	cd tests/a11y && npx start-server-and-test serve http://localhost:4173/sitemap.xml pa11y
 
+60-monitoring-check:
+	./tests/monitoring/check-production.sh
+
 80-dev-dependencies-macos:
 	brew install hugo \
 	&& brew install ansible \

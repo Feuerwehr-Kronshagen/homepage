@@ -238,6 +238,18 @@ Um das Neugenerieren von Zertifikaten anzustoßen, gibt es eine GitHub-Action.
 6. Es kann einige Minuten dauern, bis das neue Deployment unter den Deployments sichtbar wird.
 7. Das neue Deployment hat denselben Commit wie das vorherige, aber den Status "active".
 
+### Monitoring
+
+Der [Monitoring-Workflow](https://github.com/Feuerwehr-Kronshagen/homepage/actions/workflows/monitoring.yml) prüft
+stündlich, ob die Produktion erreichbar ist: Startseite (Status, Antwortzeit, Inhalt), Weiterleitungen von
+HTTP auf HTTPS und die Restlaufzeit der Zertifikate. Lokal lässt sich die Prüfung mit `make 60-monitoring-check`
+ausführen.
+
+- Schlägt ein Lauf fehl, benachrichtigt GitHub per Mail die Person, die den Zeitplan (`cron`) zuletzt geändert hat.
+- GitHub startet geplante Läufe teils verspätet und deaktiviert sie nach 60 Tagen ohne Aktivität im Repo. Ein
+  erfolgreicher Lauf sendet daher einen Heartbeat an die URL im Secret `MONITORING_HEARTBEAT_URL` (falls gesetzt).
+  Die Gegenstelle schlägt Alarm, wenn der Heartbeat ausbleibt.
+
 ### Rollback
 
 Ein Rollback sollte nur im Notfall ausgeführt werden. Lies diese Anleitung zuerst einmal komplett durch.

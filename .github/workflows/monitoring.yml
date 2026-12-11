@@ -1,0 +1,46 @@
+---
+name: monitoring
+
+# Prüft regelmäßig, ob die Produktion erreichbar ist (#55).
+# Hinweis: GitHub startet geplante Läufe oft verspätet oder lässt sie bei Last aus und deaktiviert sie in öffentlichen
+# Repos nach 60 Tagen ohne Aktivität. Deshalb meldet ein erfolgreicher Lauf einen Heartbeat an eine Zweitinstanz,
+# die Alarm schlägt, wenn dieser ausbleibt.
+
+on:
+  schedule:
+    - cron: "7 * * * *"
+  workflow_dispatch:
+  push:
+    branches-ignore:
+      - "main"
+    paths:
+      - ".github/workflows/monitoring.yml"
+      - "tests/monitoring/**"
+
+defaults:
+  run:
+    shell: bash
+
+permissions:
+  contents: read
+
+concurrency:
+  group: monitoring
+  cancel-in-progress: false
+
+jobs:
+  production:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          sparse-checkout: tests/monitoring
+      - name: Check production
+        run: make 60-monitoring-check
+      - name: Send heartbeat
+        if: success() && github.event_name == 'schedule' && env.HEARTBEAT_URL != ''
+        env:
+          HEARTBEAT_URL: ${{ secrets.MONITORING_HEARTBEAT_URL }}
+        run: curl --silent --show-error --fail --max-time 10 --retry 3 --output /dev/null "$HEARTBEAT_URL"

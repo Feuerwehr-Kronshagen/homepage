@@ -50,7 +50,7 @@ make 99-install-ansible-dependencies
 make 80-dev-dependencies-macos      # hugo, ansible, sass, yamllint via brew
 ```
 
-Voraussetzungen: Hugo (extended, SCSS via libsass), Dart Sass, Python mit `ansible`, `ansible-lint`, `yamllint`,
+Voraussetzungen: Hugo (extended), Dart Sass (SCSS-Transpiler), Python mit `ansible`, `ansible-lint`, `yamllint`,
 Ansible-Collections aus `requirements.yml`.
 
 ## Prüfen vor dem Commit

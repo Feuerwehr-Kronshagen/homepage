@@ -241,7 +241,7 @@ Um das Neugenerieren von Zertifikaten anzustoßen, gibt es eine GitHub-Action.
 ### Monitoring
 
 Der [Monitoring-Workflow](https://github.com/Feuerwehr-Kronshagen/homepage/actions/workflows/monitoring.yml) prüft
-etwa alle 15 Minuten, ob die Produktion erreichbar ist: Startseite (Status, Antwortzeit, Inhalt), Weiterleitungen von
+stündlich, ob die Produktion erreichbar ist: Startseite (Status, Antwortzeit, Inhalt), Weiterleitungen von
 HTTP auf HTTPS und die Restlaufzeit der Zertifikate. Lokal lässt sich die Prüfung mit `make 60-monitoring-check`
 ausführen.
 

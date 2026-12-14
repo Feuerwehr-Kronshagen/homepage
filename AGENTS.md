@@ -32,7 +32,7 @@ Leitfaden für KI-Agenten (und Menschen), die in diesem Repository arbeiten.
 | `hugo.toml` | Hugo-Konfiguration, Menüs (`main`, `footer`) |
 | `ansible/playbooks/` | Server-Provisionierung & Deployment (nummeriert, Reihenfolge relevant) |
 | `ansible/cleanup/` | Löschen von Test-Deployments nach Branch-Löschung |
-| `.github/workflows/` | CI/CD: `test`, `prod`, `admin`, `certificates`, `cleanup-test` |
+| `.github/workflows/` | CI/CD: `test`, `prod`, `admin`, `certificates`, `cleanup-test`, `monitoring` |
 | `docs/adr/` | Architecture Decision Records |
 | `docs/design/` | Design Brief, Wireframes |
 | `docs/erste-schritte/` | Einstieg für Nicht-Techniker |
@@ -91,6 +91,8 @@ Ansible-Collections aus `requirements.yml`.
   `fix(imprint): …`, `docs(adr): …`.
 - PR-Template `.github/pull_request_template.md` ausfüllen (Beschreibung, Testvorgehen, Checkliste).
 - Commits vor dem Merge squashen.
+- Feature-Branch auf aktuellen Stand bringen: per `git rebase` auf `main`, **keine** Merge-Commits von `main` in den
+  Branch. Danach mit `git push --force-with-lease` pushen. Konflikte beim Rebase auflösen, nicht per Merge.
 
 ## Deployment
 

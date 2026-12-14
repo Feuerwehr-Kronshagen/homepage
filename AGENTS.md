@@ -98,7 +98,8 @@ Ansible-Collections aus `requirements.yml`.
   (Server-Pfad `/var/www/features/<branch>`, ADR 0025).
 - Push auf `main` → Workflow `prod` → `/var/www/production`.
 - Branch löschen → `cleanup-test` entfernt das Test-Deployment.
-- `admin` läuft nächtlich und provisioniert den Server; `certificates` manuell (Certbot/Let's Encrypt).
+- `admin` läuft nächtlich (oder manuell per „Run workflow“, nur auf `main`) und provisioniert den Server;
+  `certificates` manuell (Certbot/Let's Encrypt).
 - Getrennte Server-User für Admin, Test- und Prod-Deployment (ADR 0024). Änderungen an Playbooks, Workflows
   oder Rechten sind sicherheitsrelevant und brauchen besondere Sorgfalt.
 

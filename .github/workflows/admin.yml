@@ -3,6 +3,8 @@ name: admin
 on:
   schedule:
     - cron: "0 2 * * *"
+  # Manuell, z. B. um eine kritische Lücke sofort zu schließen. Läuft nur auf main (siehe vserver-admin).
+  workflow_dispatch:
 
 defaults:
   run:
@@ -24,6 +26,8 @@ jobs:
         run: make 04-ansible-lint
 
   vserver-admin:
+    # Nur Playbooks aus main mit Admin-Rechten ausrollen, nie aus einem Feature-Branch.
+    if: github.ref == 'refs/heads/main'
     needs:
       - ansible-lint
     environment:

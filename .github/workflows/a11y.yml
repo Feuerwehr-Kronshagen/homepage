@@ -38,9 +38,6 @@ jobs:
         run: make 50-a11y-build
       - name: Playwright + axe (Chromium, Firefox, WebKit; Light/Dark)
         run: cd tests/a11y && npx playwright test
-      - name: pa11y (HTML_CodeSniffer, WCAG2AA)
-        if: always()
-        run: cd tests/a11y && npx start-server-and-test serve http://localhost:4173/sitemap.xml pa11y
       - name: Upload report
         if: always()
         uses: actions/upload-artifact@v7

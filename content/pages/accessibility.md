@@ -49,7 +49,7 @@ Diese Erklärung wurde am 17.12.2025 erstellt und zuletzt am 11.12.2026 überpr�
 Die Aussagen bezüglich der Vereinbarkeit mit den Barrierefreiheitsanforderungen in dieser Erklärung beruhen auf einer
 Selbstbewertung. Geprüft wurde nach WCAG 2.2, Konformitätsstufe AA:
 
-- automatisiert mit axe-core und pa11y bei jeder Änderung der Website, in den Browsern Chromium, Firefox und WebKit
+- automatisiert mit axe-core bei jeder Änderung der Website, in den Browsern Chromium, Firefox und WebKit
   sowie im hellen und dunklen Farbmodus
 - manuell durch Bedienung mit der Tastatur und mit einem Screenreader
 

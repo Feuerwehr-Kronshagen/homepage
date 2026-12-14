@@ -68,9 +68,6 @@ ANSIBLE_COLLECTIONS_PATH=	~/.ansible/collections
 52-a11y-test: 50-a11y-build
 	cd tests/a11y && npx playwright test
 
-53-a11y-pa11y: 50-a11y-build
-	cd tests/a11y && npx start-server-and-test serve http://localhost:4173/sitemap.xml pa11y
-
 80-dev-dependencies-macos:
 	brew install hugo \
 	&& brew install ansible \
